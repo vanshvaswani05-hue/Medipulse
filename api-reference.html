@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference - MediPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="med-canvas"></canvas>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="app">
+    <div class="container-main">
+      <!-- HEADER -->
+      <header>
+        <div class="logo">
+          <img src="assets/logo.png" alt="MediPulse Logo" class="logo-icon">
+          <div>
+            <div class="logo-text">MediPulse</div>
+            <div class="logo-sub">Medical Intelligence</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="index.html" class="header-pill">← Back to App</a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main style="padding:40px 28px; max-width:900px; margin:0 auto">
+      <h1 style="margin-bottom:32px; font-size:32px">📡 API Reference</h1>
+      
+      <div class="card" style="margin-bottom:24px">
+        <h2 style="font-size:20px; margin-bottom:16px">Base URL</h2>
+        <code style="background:var(--surface2); padding:10px; border-radius:6px; display:block">http://localhost:8000</code>
+      </div>
+
+      <div class="card" style="margin-bottom:24px">
+        <h2 style="font-size:20px; margin-bottom:16px">Core Endpoints</h2>
+        
+        <div style="margin-bottom:20px; padding:12px; background:var(--surface); border-left:3px solid var(--teal); border-radius:6px">
+          <strong style="font-family:monospace; color:var(--teal)">POST /analyze</strong>
+          <p style="font-size:12px; color:var(--text2); margin:8px 0">Auto-detects whether input is a drug or condition and returns comprehensive analysis</p>
+          <p style="font-size:11px"><strong>Query:</strong> <code>?q=metformin</code></p>
+        </div>
+
+        <div style="margin-bottom:20px; padding:12px; background:var(--surface); border-left:3px solid var(--cyan); border-radius:6px">
+          <strong style="font-family:monospace; color:var(--cyan)">POST /analyze-drug</strong>
+          <p style="font-size:12px; color:var(--text2); margin:8px 0">Forces drug mode analysis with AI fallback</p>
+          <p style="font-size:11px"><strong>Query:</strong> <code>?q=aspirin</code></p>
+        </div>
+
+        <div style="margin-bottom:20px; padding:12px; background:var(--surface); border-left:3px solid var(--violet2); border-radius:6px">
+          <strong style="font-family:monospace; color:var(--violet2)">POST /analyze-condition</strong>
+          <p style="font-size:12px; color:var(--text2); margin:8px 0">Forces condition mode analysis</p>
+          <p style="font-size:11px"><strong>Query:</strong> <code>?q=diabetes</code></p>
+        </div>
+
+        <div style="margin-bottom:20px; padding:12px; background:var(--surface); border-left:3px solid var(--emerald); border-radius:6px">
+          <strong style="font-family:monospace; color:var(--emerald)">POST /compare-drug</strong>
+          <p style="font-size:12px; color:var(--text2); margin:8px 0">Compare multiple drugs</p>
+          <p style="font-size:11px"><strong>Body:</strong> <code>{"drugs":["aspirin","ibuprofen"]}</code></p>
+        </div>
+
+        <div style="margin-bottom:20px; padding:12px; background:var(--surface); border-left:3px solid var(--rose); border-radius:6px">
+          <strong style="font-family:monospace; color:var(--rose)">POST /compare-condition</strong>
+          <p style="font-size:12px; color:var(--text2); margin:8px 0">Compare multiple conditions</p>
+          <p style="font-size:11px"><strong>Body:</strong> <code>{"conditions":["diabetes","hypertension"]}</code></p>
+        </div>
+
+        <div style="padding:12px; background:var(--surface); border-left:3px solid var(--mint); border-radius:6px">
+          <strong style="font-family:monospace; color:var(--mint)">POST /translate</strong>
+          <p style="font-size:12px; color:var(--text2); margin:8px 0">Translate content to different languages</p>
+          <p style="font-size:11px"><strong>Body:</strong> <code>{"texts":["sample text"],"lang":"es"}</code></p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px">
+        <h2 style="font-size:20px; margin-bottom:16px">Data Sources Integration</h2>
+        <div style="display:grid; gap:12px">
+          <div style="padding:12px; background:var(--surface2); border-radius:10px">
+            <strong>OpenFDA</strong>
+            <p style="font-size:12px; color:var(--text3)">Fetches adverse event reports (20+ reactions)</p>
+          </div>
+          <div style="padding:12px; background:var(--surface2); border-radius:10px">
+            <strong>RxNorm (NLM)</strong>
+            <p style="font-size:12px; color:var(--text3)">Drug interactions and related medications</p>
+          </div>
+          <div style="padding:12px; background:var(--surface2); border-radius:10px">
+            <strong>MedlinePlus</strong>
+            <p style="font-size:12px; color:var(--text3)">Health information and summaries</p>
+          </div>
+          <div style="padding:12px; background:var(--surface2); border-radius:10px">
+            <strong>DailyMed</strong>
+            <p style="font-size:12px; color:var(--text3)">Drug labeling and prescribing info</p>
+          </div>
+          <div style="padding:12px; background:var(--surface2); border-radius:10px">
+            <strong>Groq LLM</strong>
+            <p style="font-size:12px; color:var(--text3)">AI-powered analysis and fallback when DB empty</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:20px; margin-bottom:16px">Response Format</h2>
+        <pre style="background:var(--surface2); padding:16px; border-radius:6px; overflow-x:auto; font-size:11px">
+{
+  "success": true,
+  "drug": "Drug Name",
+  "mode": "drug",
+  "overview": {...},
+  "side_effects": [...],
+  "treatment": {...},
+  "interactions": [...],
+  "ai_insight": "AI analysis..." // if available
+}
+        </pre>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:12px">
+            <img src="assets/logo.png" alt="MediPulse Logo" class="logo-icon">
+            <div class="logo-text" style="font-size:22px">MediPulse</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Support</div>
+          <a href="documentation.html">Documentation</a>
+          <a href="api-reference.html">API Reference</a>
+          <a href="contact.html">Contact</a>
+          <a href="feedback.html">Feedback</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 MediPulse. All APIs are free · No API key required · Not medical advice · For educational use only.
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/particles.js" defer></script>
+</body>
+</html>

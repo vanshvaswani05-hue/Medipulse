@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - MediPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+    .form-group label {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 8px rgba(0,210,190,0.2);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .submit-btn {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="med-canvas"></canvas>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="app">
+    <div class="container-main">
+      <!-- HEADER -->
+      <header>
+        <div class="logo">
+          <img src="assets/logo.png" alt="MediPulse Logo" class="logo-icon">
+          <div>
+            <div class="logo-text">MediPulse</div>
+            <div class="logo-sub">Medical Intelligence</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="index.html" class="header-pill">← Back to App</a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main style="padding:40px 28px; max-width:900px; margin:0 auto">
+        <h1 style="margin-bottom:32px; font-size:32px">📧 Contact Us</h1>
+      
+      <div class="card" style="margin-bottom:32px">
+        <h2 style="font-size:20px; margin-bottom:16px">Get in Touch</h2>
+        <p style="line-height:1.6; color:var(--text2); margin-bottom:24px">
+          Have questions or feedback about MediPulse? We'd love to hear from you! Fill out the form below and we'll get back to you as soon as possible.
+        </p>
+
+        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="John Doe">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <input type="text" id="subject" name="subject" required placeholder="How can we help?">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required placeholder="Tell us more..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+
+        <div id="submit-message" style="margin-top:16px; padding:12px; border-radius:8px; display:none; text-align:center"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px">
+        <h2 style="font-size:20px; margin-bottom:16px">Other Ways to Reach Us</h2>
+        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px">
+          <div style="padding:16px; background:var(--surface2); border-radius:10px">
+            <strong>📱 Social Media</strong>
+            <p style="font-size:12px; color:var(--text3); margin-top:8px">Follow us on GitHub, LinkedIn, Twitter for updates</p>
+          </div>
+          <div style="padding:16px; background:var(--surface2); border-radius:10px">
+            <strong>🐛 Report Issues</strong>
+            <p style="font-size:12px; color:var(--text3); margin-top:8px">Find a bug? Report it on our GitHub repository</p>
+          </div>
+          <div style="padding:16px; background:var(--surface2); border-radius:10px">
+            <strong>💡 Feature Requests</strong>
+            <p style="font-size:12px; color:var(--text3); margin-top:8px">Have an idea? Share it in our feedback form</p>
+          </div>
+          <div style="padding:16px; background:var(--surface2); border-radius:10px">
+            <strong>👨‍💻 Contribute</strong>
+            <p style="font-size:12px; color:var(--text3); margin-top:8px">Want to contribute? Check our GitHub</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:20px; margin-bottom:16px">FAQ</h2>
+        <div style="display:grid; gap:12px">
+          <div style="padding:12px; background:var(--surface);">
+            <strong style="color:var(--teal)">Q: Do you require API keys?</strong>
+            <p style="font-size:12px; color:var(--text2); margin-top:6px">A: No! All featured APIs (OpenFDA, RxNorm, MedlinePlus, DailyMed) are free and don't require keys.</p>
+          </div>
+          <div style="padding:12px; background:var(--surface);">
+            <strong style="color:var(--teal)">Q: Is MediPulse medical advice?</strong>
+            <p style="font-size:12px; color:var(--text2); margin-top:6px">A: No. MediPulse is for educational purposes only. Always consult a healthcare provider for medical decisions.</p>
+          </div>
+          <div style="padding:12px; background:var(--surface);">
+            <strong style="color:var(--teal)">Q: Can I use MediPulse offline?</strong>
+            <p style="font-size:12px; color:var(--text2); margin-top:6px">A: Currently no, but you can self-host the backend and frontend for your own use.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:12px">
+            <img src="assets/logo.png" alt="MediPulse Logo" class="logo-icon">
+            <div class="logo-text" style="font-size:22px">MediPulse</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Support</div>
+          <a href="documentation.html">Documentation</a>
+          <a href="api-reference.html">API Reference</a>
+          <a href="contact.html">Contact</a>
+          <a href="feedback.html">Feedback</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 MediPulse. All APIs are free · No API key required · Not medical advice · For educational use only.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value || 'Contact';
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+
+      const messageDiv = document.getElementById('submit-message');
+      
+      try {
+        const response = await fetch('http://localhost:8000/send-contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message })
+        });
+
+        if (response.ok) {
+          messageDiv.style.display = 'block';
+          messageDiv.style.background = 'rgba(16,185,129,0.1)';
+          messageDiv.style.color = 'var(--emerald)';
+          messageDiv.textContent = '✓ Thank you! Your message has been sent successfully.';
+          event.target.reset();
+        } else {
+          const error = await response.json();
+          messageDiv.style.display = 'block';
+          messageDiv.style.background = 'rgba(244,63,94,0.1)';
+          messageDiv.style.color = 'var(--rose)';
+          messageDiv.textContent = '✕ ' + (error.detail || 'Failed to send message');
+        }
+      } catch (err) {
+        messageDiv.style.display = 'block';
+        messageDiv.style.background = 'rgba(244,63,94,0.1)';
+        messageDiv.style.color = 'var(--rose)';
+        messageDiv.textContent = '✕ Error: Make sure backend is running at localhost:8000';
+        console.error(err);
+      }
+
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        messageDiv.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+  <script src="js/particles.js" defer></script>
+</body>
+</html>

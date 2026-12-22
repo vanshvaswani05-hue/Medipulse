@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediPulse — Treatment Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧬</text></svg>">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <canvas id="med-canvas"></canvas>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <img src="assets/logo.png" alt="MediPulse Logo" class="logo-icon">
+        <div>
+          <div class="logo-text">MediPulse</div>
+          <div class="logo-sub">Treatment & Condition Intelligence</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <!-- User Menu (shown when logged in) -->
+        <div class="user-menu" id="userMenu" style="display:none">
+          <button class="user-avatar" onclick="App.toggleUserMenu()">👤</button>
+          <div class="user-menu-dropdown" id="userMenuDropdown" style="display:none">
+            <div class="user-menu-header">
+              <div class="user-avatar-large" id="userAvatarLarge">A</div>
+              <div class="user-email" id="userEmailDisplay">user@example.com</div>
+              <div style="font-size:12px; color:var(--text3); margin-top:4px;">Premium Member</div>
+            </div>
+            <div class="user-menu-divider"></div>
+            <button class="user-menu-item" onclick="App.openModal('editProfileModal')">✏️ Edit Profile</button>
+            <button class="user-menu-item" onclick="App.openModal('settingsModal')">⚙️ Settings</button>
+            <button class="user-menu-item" onclick="App.openModal('securityModal')">🔐 Account & Security</button>
+            <div class="user-menu-divider"></div>
+            <button class="user-menu-item logout" onclick="App.logout()">🚪 Logout</button>
+          </div>
+        </div>
+
+        <!-- Login/Signup Links (shown when not logged in) -->
+        <div class="auth-links" id="authLinks">
+          <a href="login.html" class="header-pill"><span>🔐</span> Login</a>
+          <a href="login.html" class="header-pill primary"><span>✨</span> Join Now</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- HERO -->
+      <section class="hero">
+        <h1>Crowdsourced Treatment<br>&amp; Condition Intelligence</h1>
+        <p class="hero-sub">We provide generalized informational guidance for educational purposes only
+          and not medical prescriptions or professional healthcare advice.</p>
+
+        <!-- SEARCH MODE TOGGLE -->
+        <div class="mode-toggle" id="modeToggle">
+          <div class="mode-slider" id="modeSlider"></div>
+          <button class="mode-btn active" id="modeDrug" onclick="App.setSearchMode('drug')">Drug / Medicine</button>
+          <button class="mode-btn" id="modeCondition" onclick="App.setSearchMode('condition')">Treatment /
+            Condition</button>
+        </div>
+
+        <div class="search-bar">
+          <input id="q" type="text" placeholder="Enter drug name (e.g. metformin, ibuprofen, aspirin…)"
+            autocomplete="off" />
+          <button class="btn-primary" id="srchBtn" onclick="App.analyze()">Search→</button>
+        </div>
+
+        <!-- Drug chips (shown in drug mode) -->
+        <div class="chips" id="drugChips">
+          <span class="chip" onclick="App.quick('metformin')">Metformin</span>
+          <span class="chip" onclick="App.quick('amoxicillin')">Amoxicillin</span>
+          <span class="chip" onclick="App.quick('ibuprofen')">Ibuprofen</span>
+          <span class="chip" onclick="App.quick('aspirin')">Aspirin</span>
+          <span class="chip" onclick="App.quick('atorvastatin')">Atorvastatin</span>
+          <span class="chip" onclick="App.quick('paracetamol')">Paracetamol</span>
+        </div>
+        <!-- Condition chips (shown in condition mode) -->
+        <div class="chips" id="conditionChips" style="display:none">
+          <span class="chip" onclick="App.quick('diabetes')">Diabetes</span>
+          <span class="chip" onclick="App.quick('hypertension')">Hypertension</span>
+          <span class="chip" onclick="App.quick('malaria')">Malaria</span>
+          <span class="chip" onclick="App.quick('asthma')">Asthma</span>
+          <span class="chip" onclick="App.quick('migraine')">Migraine</span>
+          <span class="chip" onclick="App.quick('back pain')">Back Pain</span>
+        </div>
+      </section>
+
+      <!-- TAB BAR — Drug mode tabs -->
+      <nav class="tab-bar" id="drugTabs">
+        <button class="tab-btn active" onclick="App.tab('overview')" id="t-overview"><span>📋</span> Overview</button>
+        <button class="tab-btn" onclick="App.tab('ai')" id="t-ai"><span>✨</span> AI Insight</button>
+        <button class="tab-btn" onclick="App.tab('sideeff')" id="t-sideeff"><span>⚠️</span> Side Effects</button>
+        <button class="tab-btn" onclick="App.tab('treatment')" id="t-treatment"><span>💊</span> Treatment</button>
+        <button class="tab-btn" onclick="App.tab('timeline')" id="t-timeline"><span>📅</span> Timeline</button>
+        <button class="tab-btn" onclick="App.tab('interact')" id="t-interact"><span>🔗</span> Interactions</button>
+        <button class="tab-btn" onclick="App.tab('label')" id="t-label"><span>📄</span> Drug Label</button>
+        <button class="tab-btn" onclick="App.tab('cost')" id="t-cost"><span>💰</span> Cost</button>
+        <button class="tab-btn" onclick="App.tab('mohfw')" id="t-mohfw"><span>📖</span> MoHFW Info</button>
+        <button class="tab-btn" onclick="App.tab('compare')" id="t-compare"><span>⚖️</span> Compare</button>
+        <button class="tab-btn" onclick="App.tab('report')" id="t-report"><span>📤</span> Export</button>
+      </nav>
+      <!-- TAB BAR — Condition mode tabs -->
+      <nav class="tab-bar" id="conditionTabs" style="display:none">
+        <button class="tab-btn active" onclick="App.tab('overview')" id="tc-overview"><span>📋</span> Overview</button>
+        <button class="tab-btn" onclick="App.tab('ai')" id="tc-ai"><span>✨</span> AI Insight</button>
+        <button class="tab-btn" onclick="App.tab('complications')" id="tc-complications"><span>⛈️</span>
+          Complications</button>
+        <button class="tab-btn" onclick="App.tab('treatment')" id="tc-treatment"><span>💊</span> Treatment</button>
+        <button class="tab-btn" onclick="App.tab('timeline')" id="tc-timeline"><span>📅</span> Timeline</button>
+        <button class="tab-btn" onclick="App.tab('cost')" id="tc-cost"><span>💰</span> Cost</button>
+        <button class="tab-btn" onclick="App.tab('mohfw')" id="tc-mohfw"><span>📖</span> MoHFW Info</button>
+        <button class="tab-btn" onclick="App.tab('compare')" id="tc-compare"><span>⚖️</span> Compare</button>
+        <button class="tab-btn" onclick="App.tab('report')" id="tc-report"><span>📤</span> Export</button>
+      </nav>
+
+      <div class="tab-panel active" id="p-overview">
+        <div id="c-overview">
+          <div class="empty-state">
+            <div class="empty-icon">🧬</div>
+            <div class="empty-title">Search a drug or condition</div>
+            <div class="empty-sub">Enter a drug (e.g. metformin) or a condition (e.g. diabetes) to view treatment plans,
+              recovery timelines, and MoHFW guidelines.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="p-ai">
+        <div id="c-ai">
+          <div class="empty-state">
+            <div class="empty-icon">AI</div>
+            <div class="empty-title">AI insight appears after search</div>
+            <div class="empty-sub">If the databases return limited data, MediPulse will generate an AI summary here.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="p-complications">
+        <div id="c-complications">
+          <div class="empty-state">
+            <div class="empty-icon">⚠️</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="p-sideeff">
+        <div id="c-sideeff">
+          <div class="empty-state">
+            <div class="empty-icon">⚠️</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="p-treatment">
+        <div id="c-treatment">
+          <div class="empty-state">
+            <div class="empty-icon">🏥</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="p-timeline">
+        <div id="c-timeline">
+          <div class="empty-state">
+            <div class="empty-icon">📅</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="p-interact">
+        <div id="c-interact">
+          <div class="empty-state">
+            <div class="empty-icon">🔄</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="p-label">
+        <div id="c-label">
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="p-cost">
+        <div id="c-cost">
+          <div class="empty-state">
+            <div class="empty-icon">💰</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="p-mohfw">
+        <div id="c-mohfw">
+          <div class="empty-state">
+            <div class="empty-icon">🇮🇳</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="p-compare">
+        <div class="cmp-inputs" id="cmpInputs">
+          <div>
+            <div class="cmp-lbl" id="cmpLblA">Drug A</div><input class="cmp-input" id="cmpA"
+              placeholder="e.g. metformin" />
+          </div>
+          <div class="cmp-vs">VS</div>
+          <div>
+            <div class="cmp-lbl" id="cmpLblB">Drug B</div><input class="cmp-input" id="cmpB"
+              placeholder="e.g. ibuprofen" />
+          </div>
+        </div>
+        <button class="btn-primary" id="cmpBtn" onclick="App.doCompare()" style="margin-bottom:24px">Compare →</button>
+        <div id="c-compare">
+          <div class="empty-state">
+            <div class="empty-icon">⚖️</div>
+            <div class="empty-title">Enter two drugs or conditions above</div>
+            <div class="empty-sub">Use Drug mode to compare medicines, or Condition mode to compare conditions.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="p-report">
+        <div id="c-report">
+          <div class="empty-state">
+            <div class="empty-icon">📄</div>
+            <div class="empty-title">Search first</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- GRADIENT DIVIDER -->
+    <div class="gradient-divider"></div>
+
+    <!-- FEATURED DATABASES -->
+    <section class="featured-section">
+      <div class="featured-inner">
+        <div class="section-badge">⚡ Powered By</div>
+        <h2 class="section-title">Featured <span class="gradient-word">Databases</span></h2>
+        <p class="section-sub">MediPulse aggregates real-time data from 6 official medical databases — all free, no API
+          keys required.</p>
+
+        <div class="feat-grid">
+          <a href="https://open.fda.gov/" target="_blank" class="feat-card feat-emerald" id="db-openfda">
+            <div class="feat-icon">🏛️</div>
+            <div class="feat-name">OpenFDA</div>
+            <div class="feat-handle">api.fda.gov</div>
+            <div class="feat-desc">Official U.S. FDA adverse event reports, drug labels, and recall data from millions
+              of real-world reports.</div>
+            <div class="feat-stats"><span>📊 12M+ reports</span><span class="feat-badge">LIVE</span></div>
+          </a>
+          <a href="https://rxnav.nlm.nih.gov/" target="_blank" class="feat-card feat-cyan" id="db-rxnorm">
+            <div class="feat-icon">🧬</div>
+            <div class="feat-name">RxNorm</div>
+            <div class="feat-handle">rxnav.nlm.nih.gov</div>
+            <div class="feat-desc">NIH drug interaction checker and clinical nomenclature. Powers the drug-to-drug
+              interaction analysis engine.</div>
+            <div class="feat-stats"><span>🔗 Drug interactions</span><span class="feat-badge">LIVE</span></div>
+          </a>
+          <a href="https://medlineplus.gov/" target="_blank" class="feat-card feat-violet" id="db-medlineplus">
+            <div class="feat-icon">📚</div>
+            <div class="feat-name">MedlinePlus</div>
+            <div class="feat-handle">medlineplus.gov</div>
+            <div class="feat-desc">National Library of Medicine consumer health resources. Treatment plans and clinical
+              therapy articles.</div>
+            <div class="feat-stats"><span>📄 Health articles</span><span class="feat-badge">LIVE</span></div>
+          </a>
+        </div>
+
+        <div class="feat-grid" style="margin-top:16px">
+          <a href="https://dailymed.nlm.nih.gov/dailymed/" target="_blank" class="feat-card feat-rose" id="db-dailymed">
+            <div class="feat-icon">💊</div>
+            <div class="feat-name">DailyMed</div>
+            <div class="feat-handle">dailymed.nlm.nih.gov</div>
+            <div class="feat-desc">Official FDA-approved drug labeling, dosage information, and manufacturer data for
+              marketed drugs.</div>
+            <div class="feat-stats"><span>📋 Drug labels</span><span class="feat-badge">LIVE</span></div>
+          </a>
+          <a href="https://www.mohfw.gov.in/" target="_blank" class="feat-card feat-orange" id="db-mohfw">
+            <div class="feat-icon">🇮🇳</div>
+            <div class="feat-name">MoHFW India</div>
+            <div class="feat-handle">mohfw.gov.in</div>
+            <div class="feat-desc">Indian NLEM 2022 essential medicines list, CDSCO alerts, and National Health Mission
+              program guidelines.</div>
+            <div class="feat-stats"><span>🏥 Gov. guidelines</span><span class="feat-badge">LIVE</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="hiw-section">
+      <div class="hiw-inner">
+        <div class="section-badge">🧪 Simple & Powerful</div>
+        <h2 class="section-title">How It <span class="gradient-word">Works</span></h2>
+        <p class="section-sub">Get comprehensive medical intelligence in five simple steps.</p>
+
+        <div class="hiw-grid">
+          <div class="hiw-card">
+            <div class="hiw-num">01</div>
+            <div class="hiw-icon">📝</div>
+            <h3 class="hiw-name">Join MediPulse</h3>
+            <p class="hiw-desc">Sign up with your email to unlock premium features including drug labels, cost analysis,
+              government guidelines, and export reports.</p>
+          </div>
+          <div class="hiw-card">
+            <div class="hiw-num">02</div>
+            <div class="hiw-icon">🔐</div>
+            <h3 class="hiw-name">Login & Verify</h3>
+            <p class="hiw-desc">Sign in with your credentials. Your authentication is secure and encrypted. No sensitive
+              medical data is stored.</p>
+          </div>
+          <div class="hiw-card">
+            <div class="hiw-num">03</div>
+            <div class="hiw-icon">🔍</div>
+            <h3 class="hiw-name">Search Freely</h3>
+            <p class="hiw-desc">Type any drug name (e.g. Metformin) or medical condition (e.g. Diabetes). MediPulse
+              auto-detects the query type instantly.</p>
+          </div>
+          <div class="hiw-card">
+            <div class="hiw-num">04</div>
+            <div class="hiw-icon">⚡</div>
+            <h3 class="hiw-name">Instant Multi-DB Analysis</h3>
+            <p class="hiw-desc">Our FastAPI backend queries 5 official databases in parallel — OpenFDA, RxNorm,
+              MedlinePlus, DailyMed, and MoHFW — delivering unified intelligent results in seconds.</p>
+          </div>
+          <div class="hiw-card">
+            <div class="hiw-num">05</div>
+            <div class="hiw-icon">📊</div>
+            <h3 class="hiw-name">Compare, Analyze & Export</h3>
+            <p class="hiw-desc">View comprehensive tabs including side effects, treatment plans, timelines, and costs.
+              Compare two drugs/conditions side-by-side and export intelligence reports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PREMIUM FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:12px">
+            <img src="assets/logo.png" alt="MediPulse Logo" class="logo-icon">
+            <div class="logo-text" style="font-size:22px">MediPulse</div>
+          </div>
+          <p class="footer-tagline">The open-source medical intelligence platform where patients research treatments and
+            students build clinical knowledge.</p>
+          <div class="footer-socials">
+            <span class="social-pill">GH</span>
+            <span class="social-pill">IN</span>
+            <span class="social-pill">TW</span>
+            <span class="social-pill">YT</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Platform</div>
+          <a href="#" onclick="App.tab('overview');return false">Drug Analysis</a>
+          <a href="#" onclick="App.tab('compare');return false">Compare Tool</a>
+          <a href="#" onclick="App.tab('cost');return false">Cost Estimator</a>
+          <a href="#" onclick="App.tab('report');return false">Export Reports</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <a href="https://open.fda.gov/" target="_blank">OpenFDA API</a>
+          <a href="https://rxnav.nlm.nih.gov" target="_blank">RxNorm API</a>
+          <a href="https://medlineplus.gov" target="_blank">MedlinePlus</a>
+          <a href="https://dailymed.nlm.nih.gov" target="_blank">DailyMed</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Support</div>
+          <a href="documentation.html">Documentation</a>
+          <a href="api-reference.html">API Reference</a>
+          <a href="contact.html">Contact</a>
+          <a href="feedback.html">Feedback</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 MediPulse. All Databases are verified · Not medical advice · For educational use only.
+      </div>
+    </footer>
+
+    <!-- PREMIUM/RESTRICTED FEATURE MODAL -->
+    <div class="modal-backdrop" id="premiumModal"
+      onclick="if(event.target.id==='premiumModal') App.closeModal('premiumModal')" style="display:none;">
+      <div class="modal-card">
+        <div class="modal-close" onclick="App.closeModal('premiumModal')">✕</div>
+        <div class="modal-icon">🔒</div>
+        <h2 class="modal-title">Premium Feature</h2>
+        <p class="modal-text">Login to access this tab and unlock comprehensive drug labels, cost analysis, government
+          guidelines, comparisons, and export capabilities.</p>
+        <div class="modal-buttons">
+          <button class="btn-secondary" onclick="App.closeModal('premiumModal')">Cancel</button>
+          <button class="btn-primary" onclick="window.location.href='login.html'">Login / Sign Up</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div class="modal-backdrop" id="editProfileModal"
+      onclick="if(event.target.id==='editProfileModal') App.closeModal('editProfileModal')" style="display:none;">
+      <div class="modal-card">
+        <div class="modal-close" onclick="App.closeModal('editProfileModal')">✕</div>
+        <h2 class="modal-title">✏️ Edit Profile</h2>
+        <form onsubmit="event.preventDefault(); App.saveProfile();">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="editFullName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="editEmail" disabled>
+          </div>
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="editBio" placeholder="Tell us about yourself" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; margin-top:20px;">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-backdrop" id="settingsModal"
+      onclick="if(event.target.id==='settingsModal') App.closeModal('settingsModal')" style="display:none;">
+      <div class="modal-card">
+        <div class="modal-close" onclick="App.closeModal('settingsModal')">✕</div>
+        <h2 class="modal-title">⚙️ Settings</h2>
+        <div class="settings-modal-item">
+          <span>🎨 Theme</span>
+          <button class="theme-toggle-btn" id="settingsThemeBtn"
+            onclick="App.toggleTheme(); document.getElementById('settingsThemeIcon').textContent = document.documentElement.classList.contains('light-theme') ? '☀️' : '🌙';">
+            <span id="settingsThemeIcon">🌙</span>
+          </button>
+        </div>
+        <div class="settings-modal-item">
+          <span>🌍 Language</span>
+          <select onchange="App.setLang(this.value)"
+            style="padding:8px; border-radius:6px; border:1px solid var(--border2); background:var(--surface); color:var(--text);">
+            <option value="en">🇺🇸 English</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="pt">🇧🇷 Português</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="zh">🇨🇳 中文</option>
+          </select>
+        </div>
+        <div class="settings-modal-item">
+          <span>🔔 Notifications</span>
+          <input type="checkbox" id="notifyCheckbox" checked style="width:16px; height:16px; cursor:pointer;">
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT & SECURITY MODAL -->
+    <div class="modal-backdrop" id="securityModal"
+      onclick="if(event.target.id==='securityModal') App.closeModal('securityModal')" style="display:none;">
+      <div class="modal-card">
+        <div class="modal-close" onclick="App.closeModal('securityModal')">✕</div>
+        <h2 class="modal-title">🔐 Account & Security</h2>
+
+        <div style="margin-bottom:30px;">
+          <h3 style="font-size:14px; font-weight:600; margin-bottom:16px; color:var(--text);">Change Password</h3>
+          <form onsubmit="event.preventDefault(); App.changePassword();">
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" id="currentPassword" placeholder="Enter current password" required>
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" id="newPassword" placeholder="Enter new password (min 8 characters)" required
+                minlength="8">
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" id="confirmPassword" placeholder="Confirm new password" required minlength="8">
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Update Password</button>
+          </form>
+        </div>
+
+        <div style="border-top:1px solid var(--border2); padding-top:20px;">
+          <h3 style="font-size:14px; font-weight:600; margin-bottom:16px; color:var(--text);">Sessions Management</h3>
+          <p style="font-size:13px; color:var(--text2); margin-bottom:12px;">Current Device: This Session</p>
+          <button class="btn-danger" onclick="App.logoutAllDevices();"
+            style="width:100%; background:#f43f5e; border:1px solid #f43f5e; color:white; padding:10px; border-radius:8px; cursor:pointer; font-weight:600;">Logout
+            from All Devices</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SETTINGS -->
+  <div class="settings-floating">
+    <button class="settings-toggle" id="settBtn" onclick="App.toggleSettings()" title="Settings & Language">
+      <span class="sett-icon">⚙️</span>
+    </button>
+    <div class="settings-panel" id="settPanel">
+      <div class="settings-hdr">Settings & Visuals</div>
+      <div class="settings-section-title">Theme</div>
+      <div class="theme-options-grid">
+        <div class="theme-option" onclick="App.setThemeOption('light')" id="themeOptionLight">
+          <div class="theme-preview">
+            <div class="mockup-ui">
+              <div class="mockup-search"></div>
+              <div class="mockup-cards">
+                <div class="mockup-card"></div>
+                <div class="mockup-card"></div>
+              </div>
+            </div>
+          </div>
+          <div class="theme-label">Light</div>
+        </div>
+        <div class="theme-option" onclick="App.setThemeOption('dark')" id="themeOptionDark">
+          <div class="theme-preview">
+            <div class="mockup-ui">
+              <div class="mockup-search"></div>
+              <div class="mockup-cards">
+                <div class="mockup-card"></div>
+                <div class="mockup-card"></div>
+              </div>
+            </div>
+          </div>
+          <div class="theme-label">Dark</div>
+        </div>
+      </div>
+      <div class="settings-section-title">Language</div>
+      <select id="langSelector" onchange="App.setLang(this.value)"
+        style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 13px; margin-bottom: 16px; cursor: pointer;">
+        <option value="en">🇺🇸 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="bn">🇧🇩 বাংলা</option>
+      </select>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/particles.js"></script>
+</body>
+
+</html>

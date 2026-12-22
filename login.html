@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — MediPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧬</text></svg>">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+</head>
+
+<body>
+  <canvas id="med-canvas"></canvas>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- BACK TO APP LINK -->
+  <a href="index.html" class="back-to-app-link" title="Back to MediPulse">
+    <span>←</span> Back to App
+  </a>
+
+  <!-- AUTH FLOATING TABS -->
+  <div class="auth-floating-tabs">
+    <button type="button" class="auth-tab auth-tab-login" onclick="switchTo('login'); return false;">
+      <span>🔐</span> Login
+    </button>
+    <button type="button" class="auth-tab auth-tab-join" onclick="switchTo('signup'); return false;">
+      <span>✨</span> Join Now
+    </button>
+  </div>
+
+  <div class="auth-container">
+    <!-- LOGIN FORM -->
+    <div class="auth-form-wrapper active" id="loginWrapper">
+      <div class="auth-form">
+        <div class="auth-header">
+          <h1>Welcome Back</h1>
+          <p>Access your MediPulse account</p>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+            <a href="#" class="forgot-password" onclick="switchTo('forgot')">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-auth btn-auth-primary" id="loginBtn">
+            Sign In
+          </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <button type="button" class="btn-auth btn-auth-google" onclick="handleGoogleLogin()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="currentColor"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="currentColor"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="currentColor"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="currentColor"/>
+          </svg>
+          Sign in with Google
+        </button>
+
+        <p class="auth-footer">
+          Don't have an account? <button type="button" class="link-btn" onclick="switchTo('signup')">Create one</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="auth-form-wrapper" id="signupWrapper">
+      <div class="auth-form">
+        <div class="auth-header">
+          <h1>Join MediPulse</h1>
+          <p>Create your account to get started</p>
+        </div>
+
+        <form id="signupForm" onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" placeholder="••••••••" required />
+            <p class="password-hint">At least 8 characters with uppercase, number, and special character</p>
+          </div>
+
+          <div class="form-group">
+            <label for="signupConfirmPassword">Confirm Password</label>
+            <input type="password" id="signupConfirmPassword" placeholder="••••••••" required />
+          </div>
+
+          <div class="form-group checkbox">
+            <input type="checkbox" id="termsCheckbox" required />
+            <label for="termsCheckbox">I agree to the Terms of Service and Privacy Policy</label>
+          </div>
+
+          <button type="submit" class="btn-auth btn-auth-primary" id="signupBtn">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <button type="button" class="btn-auth btn-auth-google" onclick="handleGoogleSignup()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="currentColor"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="currentColor"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="currentColor"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="currentColor"/>
+          </svg>
+          Sign up with Google
+        </button>
+
+        <p class="auth-footer">
+          Already have an account? <button type="button" class="link-btn" onclick="switchTo('login')">Sign in</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD FORM -->
+    <div class="auth-form-wrapper" id="forgotPasswordWrapper">
+      <div class="auth-form">
+        <div class="auth-header">
+          <h1>Reset Password</h1>
+          <p>Choose your preferred reset method</p>
+        </div>
+
+        <form id="forgotPasswordForm" onsubmit="handleForgotPassword(event)">
+          <div class="form-group">
+            <label for="resetEmail">Email Address</label>
+            <input type="email" id="resetEmail" placeholder="you@example.com" required />
+          </div>
+
+          <button type="submit" class="btn-auth btn-auth-primary" id="resetBtn">
+            Send Reset Link
+          </button>
+
+          <!-- Method Divider -->
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+
+          <button type="button" class="btn-auth btn-auth-secondary" id="otpBtn" onclick="handleForgotPasswordOTP(event)">
+            Send OTP Code
+          </button>
+        </form>
+
+        <p class="auth-footer">
+          Remember your password? <button type="button" class="link-btn" onclick="switchTo('login')">Sign in</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- OTP VERIFICATION PAGE -->
+    <div class="auth-form-wrapper" id="verificationWrapper">
+      <div class="auth-form">
+        <div class="auth-header">
+          <h1>Verify Your Email</h1>
+          <p>Enter the 6-digit code sent to <span id="verificationEmail"></span></p>
+        </div>
+
+        <form id="verificationForm" onsubmit="handleOTPVerification(event)">
+          <div class="form-group">
+            <label>OTP Code</label>
+            <div class="otp-input-group">
+              <input type="text" class="otp-input" id="otp1" maxlength="1" placeholder="0" required />
+              <input type="text" class="otp-input" id="otp2" maxlength="1" placeholder="0" required />
+              <input type="text" class="otp-input" id="otp3" maxlength="1" placeholder="0" required />
+              <input type="text" class="otp-input" id="otp4" maxlength="1" placeholder="0" required />
+              <input type="text" class="otp-input" id="otp5" maxlength="1" placeholder="0" required />
+              <input type="text" class="otp-input" id="otp6" maxlength="1" placeholder="0" required />
+            </div>
+            <p class="otp-hint">Enter the 6-digit code from your email. Codes auto-advance to the next field.</p>
+          </div>
+
+          <button type="submit" class="btn-auth btn-auth-primary" id="verifyBtn">
+            Verify Code
+          </button>
+
+          <p class="otp-resend">
+            Didn't receive code? <button type="button" class="link-btn" onclick="resendOTP()">Resend OTP</button>
+          </p>
+        </form>
+
+        <p class="auth-footer">
+          Want to go back? <button type="button" class="link-btn" onclick="switchTo('signup')">Back to Sign Up</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - MediPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .feedback-form {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+    .form-group label {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 10px 12px;
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 8px rgba(0,210,190,0.2);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+    .radio-group {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .radio-option input {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--teal);
+    }
+    .submit-btn {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+    .rating-stars {
+      display: flex;
+      gap: 12px;
+      font-size: 32px;
+      margin-top: 8px;
+    }
+    .rating-stars span {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .rating-stars span:hover {
+      transform: scale(1.2);
+    }
+    .rating-stars span.selected {
+      filter: drop-shadow(0 0 8px rgba(255,215,0,0.6));
+    }
+  </style>
+</head>
+<body>
+  <canvas id="med-canvas"></canvas>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="app">
+    <div class="container-main">
+      <!-- HEADER -->
+      <header>
+        <div class="logo">
+          <img src="assets/logo.png" alt="MediPulse Logo" class="logo-icon">
+          <div>
+            <div class="logo-text">MediPulse</div>
+            <div class="logo-sub">Medical Intelligence</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="index.html" class="header-pill">← Back to App</a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main style="padding:40px 28px; max-width:900px; margin:0 auto">
+        <h1 style="margin-bottom:32px; font-size:32px">💬 Send Us Your Feedback</h1>
+      
+      <div class="card" style="margin-bottom:32px">
+        <h2 style="font-size:20px; margin-bottom:16px">Help Us Improve</h2>
+        <p style="line-height:1.6; color:var(--text2); margin-bottom:24px">
+          Your feedback helps us build a better MediPulse. Whether you found a bug, have a feature suggestion, or just want to share your experience, we'd love to hear from you!
+        </p>
+
+        <form class="feedback-form" onsubmit="handleFeedbackSubmit(event)">
+          <div class="form-group">
+            <label>Feedback Type *</label>
+            <div class="radio-group">
+              <div class="radio-option">
+                <input type="radio" id="type-bug" name="feedbackType" value="bug" required>
+                <label for="type-bug" style="margin:0; font-weight:normal">🐛 Bug Report - Something isn't working</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="type-feature" name="feedbackType" value="feature">
+                <label for="type-feature" style="margin:0; font-weight:normal">💡 Feature Request - I have an idea</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="type-improvement" name="feedbackType" value="improvement">
+                <label for="type-improvement" style="margin:0; font-weight:normal">✨ Improvement - Make something better</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="type-other" name="feedbackType" value="other">
+                <label for="type-other" style="margin:0; font-weight:normal">💭 Other - General comment</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>How would you rate your experience? *</label>
+            <div class="rating-stars">
+              <span onclick="setRating(1)" data-value="1">⭐</span>
+              <span onclick="setRating(2)" data-value="2">⭐</span>
+              <span onclick="setRating(3)" data-value="3">⭐</span>
+              <span onclick="setRating(4)" data-value="4">⭐</span>
+              <span onclick="setRating(5)" data-value="5">⭐</span>
+            </div>
+            <input type="hidden" id="rating" name="rating" value="0" required>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe (optional)">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email (so we can follow up) *</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="feedback">Your Feedback *</label>
+            <textarea id="feedback" name="feedback" required placeholder="Tell us your thoughts..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+
+        <div id="submit-message" style="margin-top:16px; padding:12px; border-radius:8px; display:none; text-align:center"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:20px; margin-bottom:16px">📊 Recent Feedback Stats</h2>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px">
+          <div style="padding:16px; background:var(--surface2); border-radius:10px; text-align:center">
+            <div style="font-size:28px; margin-bottom:8px">📝</div>
+            <strong style="display:block; color:var(--teal)">2,340</strong>
+            <p style="font-size:12px; color:var(--text3)">Total Feedback Received</p>
+          </div>
+          <div style="padding:16px; background:var(--surface2); border-radius:10px; text-align:center">
+            <div style="font-size:28px; margin-bottom:8px">⭐</div>
+            <strong style="display:block; color:var(--emerald)">4.7/5</strong>
+            <p style="font-size:12px; color:var(--text3)">Average Rating</p>
+          </div>
+          <div style="padding:16px; background:var(--surface2); border-radius:10px; text-align:center">
+            <div style="font-size:28px; margin-bottom:8px">🚀</div>
+            <strong style="display:block; color:var(--cyan)">48</strong>
+            <p style="font-size:12px; color:var(--text3)">Feature Requests Implemented</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:12px">
+            <img src="assets/logo.png" alt="MediPulse Logo" class="logo-icon">
+            <div class="logo-text" style="font-size:22px">MediPulse</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Support</div>
+          <a href="documentation.html">Documentation</a>
+          <a href="api-reference.html">API Reference</a>
+          <a href="contact.html">Contact</a>
+          <a href="feedback.html">Feedback</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 MediPulse. All APIs are free · No API key required · Not medical advice · For educational use only.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setRating(value) {
+      document.getElementById('rating').value = value;
+      const stars = document.querySelectorAll('.rating-stars span');
+      stars.forEach((star, index) => {
+        if (index < value) {
+          star.classList.add('selected');
+        } else {
+          star.classList.remove('selected');
+        }
+      });
+    }
+
+    async function handleFeedbackSubmit(event) {
+      event.preventDefault();
+      const feedbackType = document.querySelector('input[name="feedbackType"]:checked').value;
+      const rating = document.getElementById('rating').value;
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const feedback = document.getElementById('feedback').value;
+
+      const messageDiv = document.getElementById('submit-message');
+      
+      try {
+        const response = await fetch('http://localhost:8000/send-feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, feedbackType, rating: parseInt(rating), feedback })
+        });
+
+        if (response.ok) {
+          messageDiv.style.display = 'block';
+          messageDiv.style.background = 'rgba(16,185,129,0.1)';
+          messageDiv.style.color = 'var(--emerald)';
+          messageDiv.textContent = '✓ Thank you for your feedback! Your input helps us improve MediPulse.';
+
+          // Reset form
+          event.target.reset();
+          document.getElementById('rating').value = '0';
+          document.querySelectorAll('.rating-stars span').forEach(s => s.classList.remove('selected'));
+        } else {
+          const error = await response.json();
+          messageDiv.style.display = 'block';
+          messageDiv.style.background = 'rgba(244,63,94,0.1)';
+          messageDiv.style.color = 'var(--rose)';
+          messageDiv.textContent = '✕ ' + (error.detail || 'Failed to send feedback');
+        }
+      } catch (err) {
+        messageDiv.style.display = 'block';
+        messageDiv.style.background = 'rgba(244,63,94,0.1)';
+        messageDiv.style.color = 'var(--rose)';
+        messageDiv.textContent = '✕ Error: Make sure backend is running at localhost:8000';
+        console.error(err);
+      }
+
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        messageDiv.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+  <script src="js/particles.js" defer></script>
+</body>
+</html>
